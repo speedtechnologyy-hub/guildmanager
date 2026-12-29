@@ -1,8 +1,8 @@
-import { sb, q } from '../supabase.js?v=20261229a';
-import { state } from '../store.js?v=20261229a';
-import { esc, clsIcon, clsBadge, className, lineageName, clsRgb, nickOf, mainChar, fmtShort, fmtTime } from '../lib/util.js?v=20261229a';
-import { plate, empty, loadingHTML } from '../lib/ui.js?v=20261229a';
-import { callPlate, bindRsvp } from '../lib/rsvp.js?v=20261229a';
+import { sb, q } from '../supabase.js?v=20261229b';
+import { state } from '../store.js?v=20261229b';
+import { esc, clsIcon, clsBadge, className, lineageName, clsRgb, nickOf, mainChar, fmtShort, fmtTime } from '../lib/util.js?v=20261229b';
+import { plate, empty, loadingHTML } from '../lib/ui.js?v=20261229b';
+import { callPlate, bindRsvp } from '../lib/rsvp.js?v=20261229b';
 
 export default async function wars(root, [slug]) {
   const types = state.types.filter((t) => t.kind === 'war' && t.active);

@@ -1,9 +1,9 @@
-import { sb } from '../supabase.js?v=20261229a';
-import { esc, $ } from '../lib/util.js?v=20261229a';
-import { busy } from '../lib/ui.js?v=20261229a';
-import { sceneHTML } from '../layout.js?v=20261229a';
-import { mountTurnstile } from '../lib/turnstile.js?v=20261229a';
-import { logoUrl } from '../theme.js?v=20261229a';
+import { sb } from '../supabase.js?v=20261229b';
+import { esc, $ } from '../lib/util.js?v=20261229b';
+import { busy } from '../lib/ui.js?v=20261229b';
+import { sceneHTML } from '../layout.js?v=20261229b';
+import { mountTurnstile } from '../lib/turnstile.js?v=20261229b';
+import { logoUrl } from '../theme.js?v=20261229b';
 
 /** Acesso reservado do Admin: e-mail e senha (rota oculta, fora do menu). */
 export default async function master(root) {

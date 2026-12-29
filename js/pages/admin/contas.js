@@ -1,10 +1,10 @@
-import { sb, q } from '../../supabase.js?v=20261229a';
-import { state } from '../../store.js?v=20261229a';
-import { esc, can, fmtDate, roleLabel, ROLE_LABEL, initial, mainChar, crown } from '../../lib/util.js?v=20261229a';
-import { refreshPending } from '../../lib/pending.js?v=20261229a';
-import { toast, modal, closeModal, confirmBox, errMsg, empty } from '../../lib/ui.js?v=20261229a';
-import { GRANTABLE, LEVELS, canEdit, globalLevel, levelName } from '../../lib/admin-tabs.js?v=20261229a';
-import { savePerm } from './estudio/extra.js?v=20261229a';
+import { sb, q } from '../../supabase.js?v=20261229b';
+import { state } from '../../store.js?v=20261229b';
+import { esc, can, fmtDate, roleLabel, ROLE_LABEL, initial, mainChar, crown } from '../../lib/util.js?v=20261229b';
+import { refreshPending } from '../../lib/pending.js?v=20261229b';
+import { toast, modal, closeModal, confirmBox, errMsg, empty } from '../../lib/ui.js?v=20261229b';
+import { GRANTABLE, LEVELS, canEdit, globalLevel, levelName } from '../../lib/admin-tabs.js?v=20261229b';
+import { savePerm } from './estudio/extra.js?v=20261229b';
 
 const STATUS = { pending: ['Aguardando', 'warn'], active: ['Ativo', 'ok'], inactive: ['Inativo', ''], banned: ['Bloqueado', 'bad'] };
 const FILTERS = [['all', 'Todos'], ['pending', 'Aguardando'], ['active', 'Ativos'], ['blocked', 'Bloqueados']];

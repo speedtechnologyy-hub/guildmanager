@@ -1,4 +1,4 @@
-import { esc } from '../../../lib/util.js?v=20261229a';
+import { esc } from '../../../lib/util.js?v=20261229b';
 
 export const clone = (v) => (v === undefined ? undefined : JSON.parse(JSON.stringify(v)));
 export function getPath(o, path) {

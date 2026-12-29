@@ -1,7 +1,7 @@
-import { sb, q } from '../../supabase.js?v=20261229a';
-import { state } from '../../store.js?v=20261229a';
-import { esc, can, clsRgb, mainChar, fmtShort } from '../../lib/util.js?v=20261229a';
-import { attendanceStats } from '../../lib/stats.js?v=20261229a';
+import { sb, q } from '../../supabase.js?v=20261229b';
+import { state } from '../../store.js?v=20261229b';
+import { esc, can, clsRgb, mainChar, fmtShort } from '../../lib/util.js?v=20261229b';
+import { attendanceStats } from '../../lib/stats.js?v=20261229b';
 
 function donut(parts) {
   const total = parts.reduce((a, p) => a + p.n, 0) || 1; let acc = 0; const R = 15.9155;

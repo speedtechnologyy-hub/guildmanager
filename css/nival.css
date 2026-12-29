@@ -77,8 +77,8 @@ html[data-skin="nival"] {
     background: var(--glassbg); box-shadow: var(--glassfx); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   }
   .plate::before, .plate::after, .nextwar::before, .nextwar::after, .pillar::after { display: none; }
-  .pillar, .mcard, .podium .pl, .cc { background: linear-gradient(165deg, rgba(var(--c, 17, 105, 220), .2), transparent 62%), var(--glassbg); }
-  .pillar:hover, .mcard:hover { box-shadow: var(--glassfx), 0 18px 40px -20px rgba(var(--c, 17, 105, 220), .5); }
+  .pillar, .mcard, .podium .pl, .cc { background: linear-gradient(165deg, rgba(var(--c, var(--nv-1169dc-rgb)), .2), transparent 62%), var(--glassbg); }
+  .pillar:hover, .mcard:hover { box-shadow: var(--glassfx), 0 18px 40px -20px rgba(var(--c, var(--nv-1169dc-rgb)), .5); }
   .pillar .code { background: none; -webkit-text-fill-color: currentColor; color: rgb(var(--c)); filter: none; }
   .podium .pl.p1 { box-shadow: var(--glassfx), 0 0 60px rgba(var(--nv-4f86e8-rgb), .28); }
   .plate h2, .plate h3, .nextwar h3 { color: var(--text); text-shadow: none; }
@@ -171,7 +171,7 @@ html[data-skin="nival"][data-btn] .btn.primary { background: linear-gradient(135
 html[data-skin="nival"][data-btn] .btn.primary:hover { background: linear-gradient(135deg, var(--nv-4a90f5), var(--nv-2f7df0)); }
 html[data-skin="nival"] .btn[disabled], html[data-skin="nival"] .btn:disabled { opacity: .5; }
 /* etiquetas de classe e linhagem: texto escuro sobre a cor da classe */
-html[data-skin="nival"] .tag:not(.red), html[data-skin="nival"] .cls { color: color-mix(in srgb, rgb(var(--c, 143, 177, 255)) 62%, #fff); font-weight: 600; letter-spacing: 0; }
+html[data-skin="nival"] .tag:not(.red), html[data-skin="nival"] .cls { color: color-mix(in srgb, rgb(var(--c, var(--nv-8fb1ff-rgb))) 62%, #fff); font-weight: 600; letter-spacing: 0; }
 html[data-skin="nival"] .tag.gold { color: var(--accent); }
 /* abertura do site: portões de gelo */
 html[data-skin="nival"] #intro .door { background: linear-gradient(180deg, var(--nv-12285c), var(--nv-070d22)); box-shadow: inset 0 0 120px rgba(0, 0, 0, .5); }

@@ -1,8 +1,8 @@
-import { sb, q } from '../supabase.js?v=20261229a';
-import { state } from '../store.js?v=20261229a';
-import { esc, clsBadge, clsRgb, clsIcon, crown, lineageName, className, mainChar, debounce, pubRoleLabel, fmtDate } from '../lib/util.js?v=20261229a';
-import { empty, modal } from '../lib/ui.js?v=20261229a';
-import { attendanceStats } from '../lib/stats.js?v=20261229a';
+import { sb, q } from '../supabase.js?v=20261229b';
+import { state } from '../store.js?v=20261229b';
+import { esc, clsBadge, clsRgb, clsIcon, crown, lineageName, className, mainChar, debounce, pubRoleLabel, fmtDate } from '../lib/util.js?v=20261229b';
+import { empty, modal } from '../lib/ui.js?v=20261229b';
+import { attendanceStats } from '../lib/stats.js?v=20261229b';
 
 export default async function members(root) {
   const [people, att] = await Promise.all([

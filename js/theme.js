@@ -1,4 +1,4 @@
-import { state } from './store.js?v=20261229a';
+import { state } from './store.js?v=20261229b';
 
 export const CREST = 'assets/crest.svg';
 export const logoUrl = () => state.settings.logo_url || CREST;
@@ -178,4 +178,29 @@ export function applyBrand() {
   document.title = state.settings.guild_name || 'Guild Manager';
   const fav = document.getElementById('favicon');
   if (fav) fav.href = state.settings.favicon_url || logoUrl();
+  const name = state.settings.guild_name || 'Guild Manager';
+  document.querySelector('meta[name="apple-mobile-web-app-title"]')?.setAttribute('content', name);
+  appManifest(name);
+}
+
+/** Nome e ícone do app instalado (tela inicial) acompanham a guild em vez de ficarem fixos. */
+let manifestUrl = '';
+function appManifest(name) {
+  try {
+    const link = document.querySelector('link[rel="manifest"]');
+    if (!link) return;
+    const base = location.origin + location.pathname.replace(/[^/]*$/, '');
+    const abs = (u) => (/^https?:/i.test(u) ? u : base + String(u).replace(/^\.?\//, ''));
+    const logo = state.settings.logo_url;
+    const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#0a1636';
+    const hex = /^#[0-9a-f]{6}$/i.test(bg) ? bg : document.querySelector('meta[name="theme-color"]')?.content || '#0a1636';
+    const icons = logo
+      ? [{ src: logo, sizes: '512x512', purpose: 'any' }, { src: logo, sizes: '192x192', purpose: 'any' }]
+      : [{ src: abs('assets/icon-192.png'), sizes: '192x192', type: 'image/png', purpose: 'any' }, { src: abs('assets/icon-512.png'), sizes: '512x512', type: 'image/png', purpose: 'any' }, { src: abs('assets/icon-512.png'), sizes: '512x512', type: 'image/png', purpose: 'maskable' }];
+    const m = { name, short_name: name.slice(0, 12), description: 'Área de membros da guild: chamada de guerra, ranking e avisos.', lang: 'pt-BR', id: base, start_url: base, scope: base, display: 'standalone', orientation: 'portrait', background_color: hex, theme_color: hex, icons };
+    const url = URL.createObjectURL(new Blob([JSON.stringify(m)], { type: 'application/manifest+json' }));
+    link.href = url;
+    if (manifestUrl) URL.revokeObjectURL(manifestUrl);
+    manifestUrl = url;
+  } catch { /* se falhar, vale o manifest padrão */ }
 }

@@ -1,9 +1,9 @@
-import { sb, q } from '../../../supabase.js?v=20261229a';
-import { esc } from '../../../lib/util.js?v=20261229a';
-import { fText, fArea, fSelect, fCheck, fImage } from './kit.js?v=20261229a';
-import { blockList } from './blocks-ui.js?v=20261229a';
-import { GRANTABLE, LEVELS } from '../../../lib/admin-tabs.js?v=20261229a';
-import { can } from '../../../lib/util.js?v=20261229a';
+import { sb, q } from '../../../supabase.js?v=20261229b';
+import { esc } from '../../../lib/util.js?v=20261229b';
+import { fText, fArea, fSelect, fCheck, fImage } from './kit.js?v=20261229b';
+import { blockList } from './blocks-ui.js?v=20261229b';
+import { GRANTABLE, LEVELS } from '../../../lib/admin-tabs.js?v=20261229b';
+import { can } from '../../../lib/util.js?v=20261229b';
 
 const head = (t, d) => `<h3 class="sh">${esc(t)}</h3>${d ? `<p class="muted small">${d}</p>` : ''}`;
 

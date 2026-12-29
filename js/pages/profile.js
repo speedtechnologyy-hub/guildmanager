@@ -1,8 +1,8 @@
-import { sb, q, fn } from '../supabase.js?v=20261229a';
-import { state, loadProfile } from '../store.js?v=20261229a';
-import { esc, $, maskPhone, fmtPhone } from '../lib/util.js?v=20261229a';
-import { plate, busy, toast, errMsg, formData } from '../lib/ui.js?v=20261229a';
-import { charsPanel } from '../lib/characters.js?v=20261229a';
+import { sb, q, fn } from '../supabase.js?v=20261229b';
+import { state, loadProfile } from '../store.js?v=20261229b';
+import { esc, $, maskPhone, fmtPhone } from '../lib/util.js?v=20261229b';
+import { plate, busy, toast, errMsg, formData } from '../lib/ui.js?v=20261229b';
+import { charsPanel } from '../lib/characters.js?v=20261229b';
 
 export default async function profile(root) {
   const priv = (await q(sb.from('profile_private').select('*').eq('id', state.user.id)))[0] || {};

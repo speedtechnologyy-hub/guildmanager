@@ -1,14 +1,14 @@
-import { sb } from './supabase.js?v=20261229a';
-import { state, loadSettings, loadProfile, loadGame, loadPages } from './store.js?v=20261229a';
-import { applyTheme, applyBrand } from './theme.js?v=20261229a';
-import { initEmbers, initPointer, runIntro } from './fx.js?v=20261229a';
-import { renderShell, updateNav, shellMode } from './layout.js?v=20261229a';
-import { routeFeature, featureAllowed, screenBlocks } from './lib/features.js?v=20261229a';
-import { renderBlocks } from './lib/blocks.js?v=20261229a';
-import { startLive, listenPreview, IS_PREVIEW } from './lib/live.js?v=20261229a';
-import { startTicker, tick, esc, $, can } from './lib/util.js?v=20261229a';
-import { loadingHTML, closeModal } from './lib/ui.js?v=20261229a';
-import { pageReveal } from './lib/intro.js?v=20261229a';
+import { sb } from './supabase.js?v=20261229b';
+import { state, loadSettings, loadProfile, loadGame, loadPages } from './store.js?v=20261229b';
+import { applyTheme, applyBrand } from './theme.js?v=20261229b';
+import { initEmbers, initPointer, runIntro } from './fx.js?v=20261229b';
+import { renderShell, updateNav, shellMode } from './layout.js?v=20261229b';
+import { routeFeature, featureAllowed, screenBlocks } from './lib/features.js?v=20261229b';
+import { renderBlocks } from './lib/blocks.js?v=20261229b';
+import { startLive, listenPreview, IS_PREVIEW } from './lib/live.js?v=20261229b';
+import { startTicker, tick, esc, $, can } from './lib/util.js?v=20261229b';
+import { loadingHTML, closeModal } from './lib/ui.js?v=20261229b';
+import { pageReveal } from './lib/intro.js?v=20261229b';
 
 // Cada rota carrega o seu módulo só quando é visitada.
 const ROUTES = [
@@ -47,7 +47,7 @@ async function go() {
   if (!state.session && !route?.pub) {
     if (path !== '/') return nav('#/');
     renderShell('bare');
-    const mod = await import('./pages/vitrine.js?v=20261229a');
+    const mod = await import('./pages/vitrine.js?v=20261229b');
     if (my === token) mod.default($('#view'));
     return;
   }
@@ -93,7 +93,7 @@ async function go() {
   }
 
   try {
-    const mod = await import(`./pages/${route.page}.js?v=20261229a`);
+    const mod = await import(`./pages/${route.page}.js?v=20261229b`);
     if (my !== token) return;
     const out = await mod.default(host, params);
     if (offNote && my === token) view.insertAdjacentHTML('afterbegin', '<div class="wrap"><div class="flag-off">Esta função está desativada ou restrita para os membros. Só você enxerga esta tela.</div></div>');
