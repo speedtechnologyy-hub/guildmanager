@@ -1,7 +1,7 @@
-import { sb, q } from '../supabase.js?v=20261229b';
-import { state } from '../store.js?v=20261229b';
-import { esc, can, clsRgb, mainChar, fmtDateTime } from '../lib/util.js?v=20261229b';
-import { plate, empty, loadingHTML, modal, closeModal, confirmBox, toast, busy, formData } from '../lib/ui.js?v=20261229b';
+import { sb, q } from '../supabase.js?v=20261229c';
+import { state } from '../store.js?v=20261229c';
+import { esc, can, clsRgb, mainChar, fmtDateTime } from '../lib/util.js?v=20261229c';
+import { plate, empty, loadingHTML, modal, closeModal, confirmBox, toast, busy, formData } from '../lib/ui.js?v=20261229c';
 
 const MODES = {
   roleta: { name: 'Roleta', icon: '🎡', desc: 'Uma roda gira e para no vencedor, um de cada vez.' },

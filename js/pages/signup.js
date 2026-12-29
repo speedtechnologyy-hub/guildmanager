@@ -1,10 +1,10 @@
-import { sb, fn } from '../supabase.js?v=20261229b';
-import { state, loadProfile, loadGame } from '../store.js?v=20261229b';
-import { esc, $, maskPhone } from '../lib/util.js?v=20261229b';
-import { busy } from '../lib/ui.js?v=20261229b';
-import { sceneHTML } from '../layout.js?v=20261229b';
-import { logoUrl } from '../theme.js?v=20261229b';
-import { mountTurnstile } from '../lib/turnstile.js?v=20261229b';
+import { sb, fn } from '../supabase.js?v=20261229c';
+import { state, loadProfile, loadGame } from '../store.js?v=20261229c';
+import { esc, $, maskPhone } from '../lib/util.js?v=20261229c';
+import { busy } from '../lib/ui.js?v=20261229c';
+import { sceneHTML } from '../layout.js?v=20261229c';
+import { logoUrl } from '../theme.js?v=20261229c';
+import { mountTurnstile } from '../lib/turnstile.js?v=20261229c';
 
 export default async function signup(root) {
   const u = state.user;

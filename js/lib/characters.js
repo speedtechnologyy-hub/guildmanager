@@ -1,7 +1,8 @@
-import { sb, q } from '../supabase.js?v=20261229b';
-import { state } from '../store.js?v=20261229b';
-import { esc, clsBadge, clsRgb, clsIcon, className, lineageName } from './util.js?v=20261229b';
-import { modal, closeModal, busy, toast, confirmBox, formData, empty } from './ui.js?v=20261229b';
+import { sb, q } from '../supabase.js?v=20261229c';
+import { state } from '../store.js?v=20261229c';
+import { esc, clsBadge, clsRgb, clsIcon, className, lineageName } from './util.js?v=20261229c';
+import { modal, closeModal, busy, toast, confirmBox, formData, empty } from './ui.js?v=20261229c';
+import { wodLevel } from './wod.js?v=20261229c';
 
 const NIL = '00000000-0000-0000-0000-000000000000';
 
@@ -65,7 +66,7 @@ export async function charsPanel(el, userId, onChange) {
         <span class="glyph">${clsIcon(c.class_code)}</span>
         <div class="top">${clsBadge(c.class_code)}${c.is_main ? '<span class="tag red">Main</span>' : '<span class="tag">Secundária</span>'}</div>
         <h4>${esc(c.nick)}</h4>
-        <p>${esc(lineageName(c.lineage_id) || className(c.class_code))}${c.level ? ' <i>·</i> <b>level ' + c.level + '</b>' : ''}</p>
+        <p>${esc(lineageName(c.lineage_id) || className(c.class_code))}${wodLevel(c.nick, c.level) ? ' <i>·</i> <b>level ' + wodLevel(c.nick, c.level) + '</b>' : ''}</p>
         <div class="acts"><button class="btn sm" data-edit="${c.id}" type="button">Editar</button><button class="btn sm danger" data-del="${c.id}" type="button">Excluir</button></div>
       </article>`).join('')}
       <button class="cc add" data-add type="button"><span>+</span>${chars.length ? 'Adicionar personagem' : 'Cadastrar o seu primeiro personagem'}</button></div>`;

@@ -1,8 +1,8 @@
-import { sb, q } from '../../supabase.js?v=20261229b';
-import { state } from '../../store.js?v=20261229b';
-import { esc, can, clsBadge, ROLE_LABEL, roleLabel, rank, fmtDate, debounce, mainChar } from '../../lib/util.js?v=20261229b';
-import { toast, modal, closeModal, busy, errMsg, confirmBox, empty, formData } from '../../lib/ui.js?v=20261229b';
-import { charsPanel } from '../../lib/characters.js?v=20261229b';
+import { sb, q } from '../../supabase.js?v=20261229c';
+import { state } from '../../store.js?v=20261229c';
+import { esc, can, clsBadge, ROLE_LABEL, roleLabel, rank, fmtDate, debounce, mainChar } from '../../lib/util.js?v=20261229c';
+import { toast, modal, closeModal, busy, errMsg, confirmBox, empty, formData } from '../../lib/ui.js?v=20261229c';
+import { charsPanel } from '../../lib/characters.js?v=20261229c';
 
 export default async function membros(el) {
   let people = [], term = '';

@@ -1,6 +1,6 @@
-import { state } from '../store.js?v=20261229b';
-import { esc } from '../lib/util.js?v=20261229b';
-import { plate, empty } from '../lib/ui.js?v=20261229b';
+import { state } from '../store.js?v=20261229c';
+import { esc } from '../lib/util.js?v=20261229c';
+import { plate, empty } from '../lib/ui.js?v=20261229c';
 
 export default async function voice(root) {
   const d = state.settings.discord || {};

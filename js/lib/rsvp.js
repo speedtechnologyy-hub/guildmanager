@@ -1,7 +1,7 @@
-import { sb } from '../supabase.js?v=20261229b';
-import { state } from '../store.js?v=20261229b';
-import { esc, fmtTime, relDay, mainChar } from './util.js?v=20261229b';
-import { toast, errMsg } from './ui.js?v=20261229b';
+import { sb } from '../supabase.js?v=20261229c';
+import { state } from '../store.js?v=20261229c';
+import { esc, fmtTime, relDay, mainChar } from './util.js?v=20261229c';
+import { toast, errMsg } from './ui.js?v=20261229c';
 
 /** open | soon | closed | cancelled */
 export function rsvpState(ev) {

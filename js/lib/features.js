@@ -1,5 +1,5 @@
-import { state } from '../store.js?v=20261229b';
-import { can } from './util.js?v=20261229b';
+import { state } from '../store.js?v=20261229c';
+import { can } from './util.js?v=20261229c';
 
 /** Funções que o Master liga e desliga no Estúdio. `route` é a página do roteador. */
 export const FEATURES = [

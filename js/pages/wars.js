@@ -1,8 +1,9 @@
-import { sb, q } from '../supabase.js?v=20261229b';
-import { state } from '../store.js?v=20261229b';
-import { esc, clsIcon, clsBadge, className, lineageName, clsRgb, nickOf, mainChar, fmtShort, fmtTime } from '../lib/util.js?v=20261229b';
-import { plate, empty, loadingHTML } from '../lib/ui.js?v=20261229b';
-import { callPlate, bindRsvp } from '../lib/rsvp.js?v=20261229b';
+import { sb, q } from '../supabase.js?v=20261229c';
+import { state } from '../store.js?v=20261229c';
+import { esc, clsIcon, clsBadge, className, lineageName, clsRgb, nickOf, mainChar, fmtShort, fmtTime } from '../lib/util.js?v=20261229c';
+import { plate, empty, loadingHTML } from '../lib/ui.js?v=20261229c';
+import { callPlate, bindRsvp } from '../lib/rsvp.js?v=20261229c';
+import { wodLevel } from '../lib/wod.js?v=20261229c';
 
 export default async function wars(root, [slug]) {
   const types = state.types.filter((t) => t.kind === 'war' && t.active);
@@ -14,7 +15,7 @@ export default async function wars(root, [slug]) {
   const v = root.querySelector('#v');
   bindRsvp(v, load);
 
-  const row = (p, ch) => `<div>${clsBadge(ch?.class_code)}<div><div class="name">${esc(ch?.nick || p.display_name)}</div><div class="sub">${esc(ch ? (lineageName(ch.lineage_id) || className(ch.class_code)) + (ch.level ? ', lv ' + ch.level : '') : 'sem personagem')}</div></div></div>`;
+  const row = (p, ch) => `<div>${clsBadge(ch?.class_code)}<div><div class="name">${esc(ch?.nick || p.display_name)}</div><div class="sub">${esc(ch ? (lineageName(ch.lineage_id) || className(ch.class_code)) + (wodLevel(ch.nick, ch.level) ? ', lv ' + wodLevel(ch.nick, ch.level) : '') : 'sem personagem')}</div></div></div>`;
   const mix = (list) => {
     const c = {}; list.forEach((x) => { const k = x.ch?.class_code; if (k) c[k] = (c[k] || 0) + 1; });
     const ks = Object.keys(c);

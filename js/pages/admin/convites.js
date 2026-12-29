@@ -1,8 +1,8 @@
-import { sb, q } from '../../supabase.js?v=20261229b';
-import { state } from '../../store.js?v=20261229b';
-import { esc, can, copyText, fmtDateTime, ROLE_LABEL, roleLabel } from '../../lib/util.js?v=20261229b';
-import { refreshPending } from '../../lib/pending.js?v=20261229b';
-import { toast, modal, closeModal, busy, formData, confirmBox, empty, errMsg } from '../../lib/ui.js?v=20261229b';
+import { sb, q } from '../../supabase.js?v=20261229c';
+import { state } from '../../store.js?v=20261229c';
+import { esc, can, copyText, fmtDateTime, ROLE_LABEL, roleLabel } from '../../lib/util.js?v=20261229c';
+import { refreshPending } from '../../lib/pending.js?v=20261229c';
+import { toast, modal, closeModal, busy, formData, confirmBox, empty, errMsg } from '../../lib/ui.js?v=20261229c';
 
 const code = () => Array.from(crypto.getRandomValues(new Uint8Array(9)), (b) => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join('');
 const base = () => (state.settings.site_url || location.origin + location.pathname).replace(/\/$/, '').replace(/index\.html$/, '');

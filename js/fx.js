@@ -1,6 +1,6 @@
-import { state } from './store.js?v=20261229b';
-import { esc } from './lib/util.js?v=20261229b';
-import { logoUrl } from './theme.js?v=20261229b';
+import { state } from './store.js?v=20261229c';
+import { esc } from './lib/util.js?v=20261229c';
+import { logoUrl } from './theme.js?v=20261229c';
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 

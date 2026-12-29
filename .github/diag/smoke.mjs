@@ -5,7 +5,7 @@ const stub = readFileSync(new URL('./stub.js', import.meta.url), 'utf8');
 const BASE = process.env.BASE || 'http://localhost:8799';
 const b = await chromium.launch();
 let bad = 0;
-for (const path of ['/', '/#/ranking', '/#/membros', '/#/guerras', '/#/perfil', '/#/instalar', '/#/admin', '/#/admin/contas', '/#/admin/convites', '/#/admin/agenda', '/#/admin/estudio']) {
+for (const path of ['/', '/#/ranking', '/#/membros', '/#/guerras', '/#/perfil', '/#/instalar', '/#/admin', '/#/admin/contas', '/#/admin/ranking', '/#/admin/convites', '/#/admin/agenda', '/#/admin/estudio']) {
   const pg = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage(); const errs = []; let own = 0;
   pg.on('pageerror', (e) => errs.push('PAGEERROR ' + e.message + ' ' + (e.stack || '').split('\n').slice(0, 3).join(' | ').slice(0, 300)));
   const notes = []; pg.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') notes.push(m.text().slice(0, 300)); });

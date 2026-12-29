@@ -1,8 +1,8 @@
-import { esc } from '../../../lib/util.js?v=20261229b';
-import { PRESET_FONTS } from '../../../theme.js?v=20261229b';
-import { FEATURES, EFFECTS, LOBBY_BLOCKS, SCREENS } from '../../../lib/features.js?v=20261229b';
-import { fText, fArea, fSelect, fCheck, fRange, fColor, fImage, grip, heroFrame } from './kit.js?v=20261229b';
-import { blockList } from './blocks-ui.js?v=20261229b';
+import { esc } from '../../../lib/util.js?v=20261229c';
+import { PRESET_FONTS } from '../../../theme.js?v=20261229c';
+import { FEATURES, EFFECTS, LOBBY_BLOCKS, SCREENS } from '../../../lib/features.js?v=20261229c';
+import { fText, fArea, fSelect, fCheck, fRange, fColor, fImage, grip, heroFrame } from './kit.js?v=20261229c';
+import { blockList } from './blocks-ui.js?v=20261229c';
 
 const SKIN_COLORS = [['Azul', 218], ['Vermelho', 0], ['Laranja', 24], ['Dourado', 42], ['Verde', 142], ['Ciano', 188], ['Roxo', 268], ['Rosa', 330]];
 const TZ = ['America/Sao_Paulo', 'America/Manaus', 'America/Bahia', 'America/Fortaleza', 'America/Cuiaba', 'America/Rio_Branco', 'Europe/Lisbon'];

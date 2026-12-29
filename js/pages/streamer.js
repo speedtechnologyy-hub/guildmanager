@@ -1,8 +1,8 @@
-import { state } from '../store.js?v=20261229b';
-import { esc } from '../lib/util.js?v=20261229b';
-import { empty } from '../lib/ui.js?v=20261229b';
-import { pauseRadio } from '../lib/player.js?v=20261229b';
-import { refreshStream } from '../lib/stream-live.js?v=20261229b';
+import { state } from '../store.js?v=20261229c';
+import { esc } from '../lib/util.js?v=20261229c';
+import { empty } from '../lib/ui.js?v=20261229c';
+import { pauseRadio } from '../lib/player.js?v=20261229c';
+import { refreshStream } from '../lib/stream-live.js?v=20261229c';
 
 export default async function streamer(root) {
   const t = state.raw?.twitch || {};

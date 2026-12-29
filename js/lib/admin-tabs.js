@@ -1,5 +1,5 @@
-import { state } from '../store.js?v=20261229b';
-import { can } from './util.js?v=20261229b';
+import { state } from '../store.js?v=20261229c';
+import { can } from './util.js?v=20261229c';
 
 /** Áreas do painel. `db` = o banco também barra quem não tem permissão (não só a tela). */
 export const GROUPS = ['Guild', 'Guerra', 'Comunicação', 'Site'];
@@ -13,6 +13,7 @@ export const TABS = [
   { id: 'calendario', name: 'Calendário e prints', min: 'leader', group: 'Guerra', icon: '▦', desc: 'Prints e cidades de cada dia de guerra.', kw: 'calendário prints cidades fama dia guerra imagens' },
   { id: 'fama', name: 'Fama da semana', min: 'leader', group: 'Guerra', icon: '★', desc: 'Fama por torre e soma da semana.', kw: 'fama torres soma aposta sábado' },
   { id: 'jogo', name: 'Classes e linhagens', min: 'leader', group: 'Guerra', icon: '⚔', desc: 'Lista de classes e linhagens do jogo.', kw: 'classes linhagens tk fm ht bl jogo' },
+  { id: 'ranking', name: 'Níveis do servidor', min: 'leader', group: 'Guild', icon: '↗', desc: 'Puxa o level dos personagens do ranking do servidor, sozinho.', kw: 'nivel level ranking servidor wydwod atualizar automatico nick' },
   { id: 'avisos', name: 'WhatsApp e avisos', min: 'leader', group: 'Comunicação', icon: '✆', desc: 'Conexão do WhatsApp e avisos automáticos.', kw: 'whatsapp evolution qr code avisos mensagens lembrete' },
   { id: 'log', name: 'Registro de ações', min: 'leader', group: 'Comunicação', icon: '≡', desc: 'Quem fez o quê no painel.', kw: 'log histórico auditoria quem fez' },
   { id: 'estudio', name: 'Estúdio do site', min: 'leader', group: 'Site', icon: '✦', desc: 'Cores, imagens, menu, funções e páginas.', kw: 'estúdio cores fontes imagens menu funções páginas tema sub líderes acessos equipe' },

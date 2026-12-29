@@ -1,8 +1,8 @@
-import { sb, q } from '../../supabase.js?v=20261229b';
-import { state, loadGame } from '../../store.js?v=20261229b';
-import { canEdit } from '../../lib/admin-tabs.js?v=20261229b';
-import { esc, fmtDateTime, zonedToISO, can } from '../../lib/util.js?v=20261229b';
-import { toast, modal, closeModal, busy, errMsg, confirmBox, empty, formData } from '../../lib/ui.js?v=20261229b';
+import { sb, q } from '../../supabase.js?v=20261229c';
+import { state, loadGame } from '../../store.js?v=20261229c';
+import { canEdit } from '../../lib/admin-tabs.js?v=20261229c';
+import { esc, fmtDateTime, zonedToISO, can } from '../../lib/util.js?v=20261229c';
+import { toast, modal, closeModal, busy, errMsg, confirmBox, empty, formData } from '../../lib/ui.js?v=20261229c';
 
 const DAYS = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
 const hm = (t) => String(t || '').slice(0, 5);

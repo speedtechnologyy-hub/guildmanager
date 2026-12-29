@@ -1,16 +1,16 @@
-import { sb, q } from '../supabase.js?v=20261229b';
-import { state } from '../store.js?v=20261229b';
-import { can, warVisible, esc, md, mainChar, fmtDate, fmtTime, relDay, clsRgb, clsIcon, className, every } from '../lib/util.js?v=20261229b';
-import { plate, empty } from '../lib/ui.js?v=20261229b';
-import { sceneHTML } from '../layout.js?v=20261229b';
-import { lobbyLayout } from '../lib/features.js?v=20261229b';
-import { renderBlock } from '../lib/blocks.js?v=20261229b';
-import { callPlate, bindRsvp, rsvpButtons, rsvpState } from '../lib/rsvp.js?v=20261229b';
-import { charsPanel } from '../lib/characters.js?v=20261229b';
-import { attendanceStats } from '../lib/stats.js?v=20261229b';
-import { spotlight } from '../lib/spotlight.js?v=20261229b';
-import { lobbyIntro, nivalIntro } from '../lib/intro.js?v=20261229b';
-import { nivalHero, bindNival, paintNival } from '../lib/nival-hero.js?v=20261229b';
+import { sb, q } from '../supabase.js?v=20261229c';
+import { state } from '../store.js?v=20261229c';
+import { can, warVisible, esc, md, mainChar, fmtDate, fmtTime, relDay, clsRgb, clsIcon, className, every } from '../lib/util.js?v=20261229c';
+import { plate, empty } from '../lib/ui.js?v=20261229c';
+import { sceneHTML } from '../layout.js?v=20261229c';
+import { lobbyLayout } from '../lib/features.js?v=20261229c';
+import { renderBlock } from '../lib/blocks.js?v=20261229c';
+import { callPlate, bindRsvp, rsvpButtons, rsvpState } from '../lib/rsvp.js?v=20261229c';
+import { charsPanel } from '../lib/characters.js?v=20261229c';
+import { attendanceStats } from '../lib/stats.js?v=20261229c';
+import { spotlight } from '../lib/spotlight.js?v=20261229c';
+import { lobbyIntro, nivalIntro } from '../lib/intro.js?v=20261229c';
+import { nivalHero, bindNival, paintNival } from '../lib/nival-hero.js?v=20261229c';
 
 /** A abertura completa roda uma vez por sessão; nas próximas visitas, uma versão mais curta. */
 let introSeen = false;

@@ -1,8 +1,9 @@
-import { sb, q } from '../supabase.js?v=20261229b';
-import { state } from '../store.js?v=20261229b';
-import { esc, clsBadge, clsRgb, clsIcon, crown, lineageName, className, mainChar, debounce, pubRoleLabel, fmtDate } from '../lib/util.js?v=20261229b';
-import { empty, modal } from '../lib/ui.js?v=20261229b';
-import { attendanceStats } from '../lib/stats.js?v=20261229b';
+import { sb, q } from '../supabase.js?v=20261229c';
+import { state } from '../store.js?v=20261229c';
+import { esc, clsBadge, clsRgb, clsIcon, crown, lineageName, className, mainChar, debounce, pubRoleLabel, fmtDate } from '../lib/util.js?v=20261229c';
+import { empty, modal } from '../lib/ui.js?v=20261229c';
+import { attendanceStats } from '../lib/stats.js?v=20261229c';
+import { wodLevel } from '../lib/wod.js?v=20261229c';
 
 export default async function members(root) {
   const [people, att] = await Promise.all([
@@ -27,7 +28,7 @@ export default async function members(root) {
       const m = mainChar(p.characters);
       return `<button class="mcard" data-id="${p.id}" type="button" style="--c:${m ? clsRgb(m.class_code) : '163,151,135'}">${m ? `<span class="glyph">${clsIcon(m.class_code)}</span>` : ''}
         <div class="nick">${crown(p.role)} ${esc(m?.nick || p.display_name)}</div>
-        <div class="meta">${m ? clsBadge(m.class_code) + ' ' + esc(lineageName(m.lineage_id) || className(m.class_code)) + (m.level ? ' · lv ' + m.level : '') : 'sem personagem'}</div>
+        <div class="meta">${m ? clsBadge(m.class_code) + ' ' + esc(lineageName(m.lineage_id) || className(m.class_code)) + (wodLevel(m.nick, m.level) ? ' · lv ' + wodLevel(m.nick, m.level) : '') : 'sem personagem'}</div>
         <div class="att">Presença em 30 dias: <b>${att.total ? att.pct(p.id) + '%' : '-'}</b>${att.total ? `<span class="pct"><i style="width:${att.pct(p.id)}%"></i></span>` : ''}</div></button>`;
     }).join('')}</div>` : empty('Ninguém encontrado.');
   }
@@ -37,7 +38,7 @@ export default async function members(root) {
     const p = people.find((x) => x.id === card.dataset.id);
     modal(`<h3>${crown(p.role)} ${esc(mainChar(p.characters)?.nick || p.display_name)}</h3><p class="muted small">${esc(p.display_name)} · ${pubRoleLabel(p.role, p.sub_slot)} · na guild desde ${fmtDate(p.joined_at)}</p>
       <div class="stat" style="margin:16px 0"><div><b>${att.total ? att.pct(p.id) + '%' : '-'}</b><span>presença 30 dias</span></div><div><b>${att.per[p.id] || 0}</b><span>guerras</span></div><div><b>${p.characters.length}</b><span>personagens</span></div></div>
-      <div class="rows">${p.characters.map((c) => `<div>${clsBadge(c.class_code)}<div><div class="name">${esc(c.nick)} ${c.is_main ? '<span class="tag red">Main</span>' : ''}</div><div class="sub">${esc(lineageName(c.lineage_id) || className(c.class_code))}${c.level ? ', level ' + c.level : ''}</div></div></div>`).join('') || empty('Sem personagens.')}</div>`);
+      <div class="rows">${p.characters.map((c) => `<div>${clsBadge(c.class_code)}<div><div class="name">${esc(c.nick)} ${c.is_main ? '<span class="tag red">Main</span>' : ''}</div><div class="sub">${esc(lineageName(c.lineage_id) || className(c.class_code))}${wodLevel(c.nick, c.level) ? ', level ' + wodLevel(c.nick, c.level) : ''}</div></div></div>`).join('') || empty('Sem personagens.')}</div>`);
   });
   root.querySelector('#s').oninput = debounce((e) => { term = e.target.value; draw(); }, 150);
   draw();

@@ -1,6 +1,6 @@
-import { esc } from '../../../lib/util.js?v=20261229b';
-import { BLOCK_TYPES } from '../../../lib/blocks.js?v=20261229b';
-import { fText, fArea, fSelect, fImage, fRange, grip, uid } from './kit.js?v=20261229b';
+import { esc } from '../../../lib/util.js?v=20261229c';
+import { BLOCK_TYPES } from '../../../lib/blocks.js?v=20261229c';
+import { fText, fArea, fSelect, fImage, fRange, grip, uid } from './kit.js?v=20261229c';
 
 const ROLE_OPTS = [['member', 'Todos'], ['leader', 'Sub Líderes'], ['master', 'Master'], ['owner', 'Só Admin']];
 

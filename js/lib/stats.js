@@ -1,4 +1,4 @@
-import { sb, q } from '../supabase.js?v=20261229b';
+import { sb, q } from '../supabase.js?v=20261229c';
 
 /** Presença nas guerras já realizadas dentro do período. days = 0 significa todo o histórico. */
 export async function attendanceStats(days = 30) {

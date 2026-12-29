@@ -1,7 +1,7 @@
-import { sb, q } from '../supabase.js?v=20261229b';
-import { esc, md } from '../lib/util.js?v=20261229b';
-import { empty } from '../lib/ui.js?v=20261229b';
-import { renderBlocks } from '../lib/blocks.js?v=20261229b';
+import { sb, q } from '../supabase.js?v=20261229c';
+import { esc, md } from '../lib/util.js?v=20261229c';
+import { empty } from '../lib/ui.js?v=20261229c';
+import { renderBlocks } from '../lib/blocks.js?v=20261229c';
 
 export default async function page(root, [slug]) {
   const rows = await q(sb.from('cms_pages').select('*').eq('slug', slug).eq('published', true).limit(1));

@@ -1,5 +1,5 @@
-import { state } from '../store.js?v=20261229b';
-import { esc } from '../lib/util.js?v=20261229b';
+import { state } from '../store.js?v=20261229c';
+import { esc } from '../lib/util.js?v=20261229c';
 
 let deferred = null;
 addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; document.dispatchEvent(new Event('gm-installable')); });

@@ -1,8 +1,8 @@
-import { sb, q } from '../supabase.js?v=20261229b';
-import { state } from '../store.js?v=20261229b';
-import { esc, can, fmtDateTime } from './util.js?v=20261229b';
-import { toast, modal, closeModal, errMsg } from './ui.js?v=20261229b';
-import { levelOf } from './admin-tabs.js?v=20261229b';
+import { sb, q } from '../supabase.js?v=20261229c';
+import { state } from '../store.js?v=20261229c';
+import { esc, can, fmtDateTime } from './util.js?v=20261229c';
+import { toast, modal, closeModal, errMsg } from './ui.js?v=20261229c';
+import { levelOf } from './admin-tabs.js?v=20261229c';
 
 /** Quem vê o aviso: Admin, Master e sub líderes com acesso de edição em "Membros". */
 export const canApprove = () => state.profile?.status === 'active' && can('leader') && levelOf('membros') >= 2;

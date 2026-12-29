@@ -1,4 +1,4 @@
-import { sb, q } from './supabase.js?v=20261229b';
+import { sb, q } from './supabase.js?v=20261229c';
 
 export const state = {
   session: null, user: null, profile: null, priv: null, chars: [], perms: {},
