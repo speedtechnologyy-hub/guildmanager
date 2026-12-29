@@ -1,6 +1,6 @@
-import { state } from '../store.js?v=20261123a';
-import { esc } from '../lib/util.js?v=20261123a';
-import { sceneHTML } from '../layout.js?v=20261123a';
+import { state } from '../store.js?v=20261229a';
+import { esc } from '../lib/util.js?v=20261229a';
+import { sceneHTML } from '../layout.js?v=20261229a';
 
 /** Domínio puro, sem conta: só o banner em tela cheia. Sem botões nem menu. */
 export default function vitrine(root) {

@@ -1,4 +1,4 @@
-import { state } from '../store.js?v=20261123a';
+import { state } from '../store.js?v=20261229a';
 
 let loading;
 function load() {

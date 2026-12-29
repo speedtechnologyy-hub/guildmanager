@@ -1,4 +1,4 @@
-import { esc, $ } from './util.js?v=20261123a';
+import { esc, $ } from './util.js?v=20261229a';
 
 /** Traduz erros técnicos do Supabase para mensagens que o membro entende. */
 export function errMsg(e) {

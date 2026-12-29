@@ -1,4 +1,4 @@
-import { state } from './store.js?v=20261123a';
+import { state } from './store.js?v=20261229a';
 
 export const CREST = 'assets/crest.svg';
 export const logoUrl = () => state.settings.logo_url || CREST;
@@ -61,11 +61,48 @@ function customFonts() {
 const mix = (a, pct, b) => `color-mix(in srgb, ${a} ${pct}%, ${b})`;
 
 /** Aplica cores, fontes, botões, cartões e medidas do Estúdio. Aceita um tema parcial. */
+
+/* ---------- cor do site (tom da paleta do visual Nival) ---------- */
+const NV_KEYS = ["020818", "050a1e", "060e26", "06122a", "06192f", "070d22", "08122e", "091432", "0a1636", "0c1a3e", "0e1e46", "0e2150", "10204a", "1169dc", "122452", "12285c", "14285a", "1a6df0", "1b3a80", "2f7df0", "4a90f5", "4f86e8", "5082ff", "5a8cff", "78a0ff", "8fb1ff", "9db3d1", "9fbcff", "aac8ff", "c6d6ee", "cfe0ff", "eaf3fb"];
+const NV_BASE_HUE = 218;
+function hex2hsl(h) {
+  const r = parseInt(h.slice(0, 2), 16) / 255, g = parseInt(h.slice(2, 4), 16) / 255, b = parseInt(h.slice(4, 6), 16) / 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+  let hh = 0, ss = 0;
+  if (d) {
+    ss = d / (1 - Math.abs(2 * l - 1));
+    hh = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    hh *= 60; if (hh < 0) hh += 360;
+  }
+  return [hh, ss, l];
+}
+function hsl2rgb(h, s, l) {
+  const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = l - c / 2;
+  const [r, g, b] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
+  return [r, g, b].map((v) => Math.round((v + m) * 255));
+}
+const NV_HSL = NV_KEYS.map((k) => [k, hex2hsl(k)]);
+function applySkinHue(root, hue) {
+  const r = root.style;
+  const H = Number.isFinite(+hue) && hue !== '' && hue != null ? ((+hue % 360) + 360) % 360 : NV_BASE_HUE;
+  const on = Math.round(H) !== NV_BASE_HUE;
+  for (const [k, [h0, s0, l0]] of NV_HSL) {
+    if (!on) { r.removeProperty('--nv-' + k); r.removeProperty('--nv-' + k + '-rgb'); continue; }
+    const s = l0 > 0.8 ? s0 * 0.4 : s0;               // quase-branco não fica "rosado"
+    const [R, G, B] = hsl2rgb((h0 + H - NV_BASE_HUE + 360) % 360, s, l0);
+    r.setProperty('--nv-' + k, `rgb(${R}, ${G}, ${B})`);
+    r.setProperty('--nv-' + k + '-rgb', `${R}, ${G}, ${B}`);
+  }
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) { const [R, G, B] = hsl2rgb((224 + H - NV_BASE_HUE + 360) % 360, 0.69, 0.13); meta.content = on ? `rgb(${R}, ${G}, ${B})` : '#0a1636'; }
+}
+
 export function applyTheme(theme = state.settings.theme) {
   const root = document.documentElement;
   const r = root.style;
   customFonts();
   const t = theme;
+  applySkinHue(root, t.skin_hue);
   const set = (name, v) => (v === '' || v == null ? r.removeProperty(name) : r.setProperty(name, v));
   const color = (v) => (COLOR_OK.test(v || '') ? v : '');
 

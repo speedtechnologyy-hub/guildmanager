@@ -1,4 +1,4 @@
-import { esc, md, can } from './util.js?v=20261123a';
+import { esc, md, can } from './util.js?v=20261229a';
 
 /** Aceita só endereços seguros: interno (/ ou #), https, mailto. */
 export function safeUrl(u) {

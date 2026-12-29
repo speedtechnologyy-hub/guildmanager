@@ -1,5 +1,5 @@
-import { state } from '../store.js?v=20261123a';
-import { can } from './util.js?v=20261123a';
+import { state } from '../store.js?v=20261229a';
+import { can } from './util.js?v=20261229a';
 
 /** Áreas do painel. `db` = o banco também barra quem não tem permissão (não só a tela). */
 export const GROUPS = ['Guild', 'Guerra', 'Comunicação', 'Site'];

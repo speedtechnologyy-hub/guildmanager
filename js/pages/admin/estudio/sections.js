@@ -1,9 +1,10 @@
-import { esc } from '../../../lib/util.js?v=20261123a';
-import { PRESET_FONTS } from '../../../theme.js?v=20261123a';
-import { FEATURES, EFFECTS, LOBBY_BLOCKS, SCREENS } from '../../../lib/features.js?v=20261123a';
-import { fText, fArea, fSelect, fCheck, fRange, fColor, fImage, grip, heroFrame } from './kit.js?v=20261123a';
-import { blockList } from './blocks-ui.js?v=20261123a';
+import { esc } from '../../../lib/util.js?v=20261229a';
+import { PRESET_FONTS } from '../../../theme.js?v=20261229a';
+import { FEATURES, EFFECTS, LOBBY_BLOCKS, SCREENS } from '../../../lib/features.js?v=20261229a';
+import { fText, fArea, fSelect, fCheck, fRange, fColor, fImage, grip, heroFrame } from './kit.js?v=20261229a';
+import { blockList } from './blocks-ui.js?v=20261229a';
 
+const SKIN_COLORS = [['Azul', 218], ['Vermelho', 0], ['Laranja', 24], ['Dourado', 42], ['Verde', 142], ['Ciano', 188], ['Roxo', 268], ['Rosa', 330]];
 const TZ = ['America/Sao_Paulo', 'America/Manaus', 'America/Bahia', 'America/Fortaleza', 'America/Cuiaba', 'America/Rio_Branco', 'Europe/Lisbon'];
 const ROLE3 = [['member', 'Todos'], ['leader', 'Sub Líderes'], ['master', 'Master'], ['owner', 'Só Admin']];
 
@@ -44,6 +45,9 @@ export const render = {
     <div class="card-s">${fImage(c, 'app_bg_url', 'Fundo de todas as telas', { hint: 'Fica atrás do conteúdo das páginas internas.' })}${fRange(c, 'theme.app_bg_dim', 'Cobertura da cor de fundo', { unit: '%' })}</div></div>`,
 
   cores: (c) => head('Cores', 'Escolha um tema pronto ou ajuste cada cor. A prévia à direita muda na hora.') +
+    `<div class="card-s skinhue"><h4 class="sh2">Cor do site <small>(troca o azul de todo o visual de uma vez)</small></h4>
+      <div class="skinchips">${SKIN_COLORS.map(([n, h]) => `<button class="skinchip${Math.round(+(c.get('theme.skin_hue') ?? 218)) === h ? ' on' : ''}" type="button" data-skinhue="${h}" style="--h:${h}"><i></i><span>${n}</span></button>`).join('')}</div>
+      ${fRange(c, 'theme.skin_hue', 'Ajuste fino do tom', { min: 0, max: 360, unit: '°' })}</div>` +
     `<div class="presets">${PRESETS.map((p, i) => `<button class="preset" type="button" data-preset="${i}" style="--a:${p.theme.bg};--b:${p.theme.primary};--c:${p.theme.accent}"><i></i><span>${esc(p.name)}</span></button>`).join('')}</div>
     <div class="stack"><h4 class="sh2">Base</h4><div class="g2">${[['bg', 'Fundo'], ['surface', 'Painéis'], ['text', 'Texto'], ['muted', 'Texto secundário'], ['primary', 'Cor principal'], ['accent', 'Destaque']].map(([k, n]) => fColor(c, 'theme.' + k, n)).join('')}</div>
     <h4 class="sh2">Detalhes <small>(vazio = padrão do tema)</small></h4><div class="g2">${[['frame', 'Molduras de metal', '#e2b552'], ['heading_color', 'Títulos das seções', '#e2b552'], ['hero_title', 'Título grande do topo', '#fff6e4'], ['link', 'Links', '#e2b552'], ['topbar_bg', 'Barra do topo', '#0e1526'], ['footer_bg', 'Rodapé', '#0e1526']].map(([k, n, f]) => fColor(c, 'theme.' + k, n, f, { optional: true })).join('')}</div></div>`,

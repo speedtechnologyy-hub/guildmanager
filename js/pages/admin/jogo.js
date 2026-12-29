@@ -1,7 +1,7 @@
-import { sb, q } from '../../supabase.js?v=20261123a';
-import { state, loadGame } from '../../store.js?v=20261123a';
-import { esc, clsBadge } from '../../lib/util.js?v=20261123a';
-import { toast, modal, closeModal, busy, errMsg, confirmBox, empty } from '../../lib/ui.js?v=20261123a';
+import { sb, q } from '../../supabase.js?v=20261229a';
+import { state, loadGame } from '../../store.js?v=20261229a';
+import { esc, clsBadge } from '../../lib/util.js?v=20261229a';
+import { toast, modal, closeModal, busy, errMsg, confirmBox, empty } from '../../lib/ui.js?v=20261229a';
 
 export default async function jogo(el) {
   async function load() {
