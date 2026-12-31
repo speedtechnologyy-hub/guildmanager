@@ -7,6 +7,15 @@ import { toast, modal, closeModal, busy, formData, confirmBox, empty, errMsg } f
 const code = () => Array.from(crypto.getRandomValues(new Uint8Array(9)), (b) => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join('');
 const base = () => (state.settings.site_url || location.origin + location.pathname).replace(/\/$/, '').replace(/index\.html$/, '');
 
+/** Assinatura embaralhada da pessoa (a lista de dispensados fica numa configuração pública: nada de e-mail ali). */
+async function incKey(w) {
+  const raw = String(w.id || w.email || (w.display_name || '') + '|' + (w.created_at || ''));
+  try {
+    const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('inc:' + raw));
+    return [...new Uint8Array(h)].slice(0, 10).map((b) => b.toString(16).padStart(2, '0')).join('');
+  } catch { return raw.length > 12 ? raw.slice(0, 6) + raw.length + raw.slice(-6) : raw; }
+}
+
 export default async function convites(el) {
   async function load() {
     const [inv, pend, waiting, inc] = await Promise.all([
@@ -15,12 +24,16 @@ export default async function convites(el) {
       q(sb.from('profiles').select('id,display_name,created_at').eq('status', 'pending').order('created_at')),
       q(sb.rpc('incomplete_signups')).catch(() => []),
     ]);
+    const hidden = new Set(state.raw?.dismissed_signups || []);
+    const incAll = await Promise.all(inc.map(async (w) => ({ ...w, _k: await incKey(w) })));
+    const incShown = incAll.filter((w) => !hidden.has(w._k));
+    el._inc = { all: incAll };
     const wa = waiting.length ? Object.fromEntries((await q(sb.from('profile_private').select('id,whatsapp').in('id', waiting.map((w) => w.id)))).map((r) => [r.id, r.whatsapp])) : {};
     const waitBox = waiting.length ? `<section class="plate" style="padding:20px;margin-bottom:24px"><h3>Aguardando aprovação (${waiting.length})</h3><p class="muted small">Essas pessoas entraram pelo link de cadastro. Só liberam o acesso depois que você aprovar.</p>
       <div class="rows" style="margin-top:12px">${waiting.map((w) => `<div><div><div class="name">${esc(w.display_name)}</div><div class="sub">WhatsApp ${esc(wa[w.id] || 'não informado')} · ${w.created_at ? `pediu em ${fmtDateTime(w.created_at)}` : ""}</div></div>
         <span class="right row"><button class="btn sm primary" data-ok="${w.id}" type="button">Aprovar</button><button class="btn sm danger" data-no="${w.id}" type="button">Recusar</button></span></div>`).join('')}</div></section>` : '';
-    const incBox = inc.length ? `<section class="plate" style="padding:20px;margin-bottom:24px"><h3>Começaram o cadastro e não terminaram (${inc.length})</h3><p class="muted small">Essas pessoas entraram com Google ou Discord, mas não chegaram a enviar o cadastro, por isso ainda não aparecem para aprovar. Peça para abrirem o link de cadastro de novo, direto no Chrome ou Safari, e concluírem a tela "Quase lá".</p>
-      <div class="rows" style="margin-top:12px">${inc.map((w) => `<div><div><div class="name">${esc(w.display_name || w.email || 'Sem nome')}</div><div class="sub">${esc(w.email || '')} · ${esc(w.provider)} · ${fmtDateTime(w.created_at)}</div></div></div>`).join('')}</div></section>` : '';
+    const incBox = incShown.length ? `<section class="plate" style="padding:20px;margin-bottom:24px"><div class="row" style="justify-content:space-between"><h3>Começaram o cadastro e não terminaram (${incShown.length})</h3><button class="btn sm danger" id="clrinc" type="button">Limpar lista</button></div><p class="muted small">Essas pessoas entraram com Google ou Discord, mas não chegaram a enviar o cadastro, por isso ainda não aparecem para aprovar. Peça para abrirem o link de cadastro de novo, direto no Chrome ou Safari, e concluírem a tela "Quase lá".</p>
+      <div class="rows" style="margin-top:12px">${incShown.map((w) => `<div><div><div class="name">${esc(w.display_name || w.email || 'Sem nome')}</div><div class="sub">${esc(w.email || '')} · ${esc(w.provider)} · ${fmtDateTime(w.created_at)}</div></div><span class="right row"><button class="btn sm" data-dinc="${esc(w._k)}" type="button">Dispensar</button></span></div>`).join('')}</div></section>` : '';
     const perm = inv.find((i) => i.label === 'Link de cadastro' && i.active && !i.max_uses && !i.expires_at && i.role_on_join === 'member');
     const permBox = perm
       ? `<section class="plate" style="padding:20px"><h3>Link de cadastro</h3><p class="muted small">Envie este link para quem vai entrar na guild. Cada pessoa cria o acesso e cadastra o personagem sozinha, e você acompanha tudo em Membros.</p>
@@ -41,6 +54,11 @@ export default async function convites(el) {
       <div class="rows" style="margin-top:14px">${pend.length ? pend.map((p) => `<div><div><div class="name">${esc(p.display_name)} ${p.nick ? '· ' + esc(p.nick) : ''}</div><div class="sub">${esc(p.google_email || 'Discord ' + p.discord_id)} · ${roleLabel(p.role)} · ${p.claimed_by ? 'já entrou' : 'aguardando'}</div></div>
         <span class="right">${p.claimed_by ? '' : `<button class="btn sm danger" data-dp="${p.id}" type="button">Remover</button>`}</span></div>`).join('') : empty('Nenhum cadastro manual pendente.')}</div>`;
   }
+  async function dismissInc(keys) {
+    const value = [...new Set([...(state.raw?.dismissed_signups || []), ...keys])].slice(-1000);
+    await q(sb.from('site_settings').upsert({ key: 'dismissed_signups', value, updated_at: new Date().toISOString() }, { onConflict: 'key' }));
+    state.raw = { ...(state.raw || {}), dismissed_signups: value };
+  }
   el.onclick = async (e) => {
     const t = e.target.closest('button'); if (!t) return;
     try {
@@ -49,6 +67,8 @@ export default async function convites(el) {
       else if (t.dataset.copy) { await copyText(t.dataset.copy); toast('Link copiado.', 'ok'); }
       else if (t.dataset.tg) { await q(sb.from('invites').update({ active: t.dataset.on !== 'true' }).eq('id', t.dataset.tg)); await load(); }
       else if (t.dataset.del && await confirmBox('Excluir este convite?', 'Excluir')) { await q(sb.from('invites').delete().eq('id', t.dataset.del)); await load(); }
+      else if (t.id === 'clrinc' && await confirmBox('Limpar esta lista? As pessoas somem daqui (se alguém terminar o cadastro depois, aparece normalmente em "Aguardando aprovação").', 'Limpar')) { await dismissInc(el._inc.all.map((w) => w._k)); toast('Lista limpa.', 'ok'); await load(); }
+      else if (t.dataset.dinc) { await dismissInc([t.dataset.dinc]); await load(); }
       else if (t.dataset.dp) { await q(sb.from('pending_members').delete().eq('id', t.dataset.dp)); await load(); }
       else if (t.id === 'mkperm') { await q(sb.from('invites').insert({ code: code(), label: 'Link de cadastro', role_on_join: 'member', max_uses: null, expires_at: null, created_by: state.user.id })); toast('Link gerado.', 'ok'); await load(); }
       else if (t.id === 'new') newInvite(); else if (t.id === 'pm') manual();
